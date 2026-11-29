@@ -1,7 +1,8 @@
 import pdfplumber
 import re
 
-NAME_PATTERN = re.compile(r"^([A-Za-z][A-Za-z &'.\-]*?)\s+(\d.*)$")
+NAME_PATTERN = re.compile(r"^([A-Za-z][A-Za-z &'.\-()]*?)\s+(\d.*)$")
+LEADING_NAME = re.compile(r"^([A-Za-z][A-Za-z &'.\-()]*?)\s+\d")
 
 def to_int(s):
     """'10,566' -> 10566"""
@@ -71,9 +72,19 @@ def extract_country_rows(pdf_path):
                 if row:
                     page_rows.append(row)
                 elif re.match(r"^[\d]", line) and "%" not in line:
-                    before = lines[i-1] if i > 0 else ""
-                    after = lines[i+1] if i +1 < len(lines) else ""
-                    name_parts = [p for p in (before,after) if p and not has_digits(p)]
+                    before = lines[i - 1] if i > 0 else ""
+                    after = lines[i + 1] if i + 1 < len(lines) else ""
+                    
+                    
+                    name_parts = []
+                    if before and parse_line(before) is None:
+                        match = LEADING_NAME.match(before)
+                        if match:
+                            name_parts = [match.group(1)]
+                                    
+                    if not name_parts:
+                        name_parts = [p for p in (before, after) if p and not has_digits(p)]
+                                                            
                     total = get_total(line)
                     if name_parts and total is not None:
                         page_rows.append((" ".join(name_parts).strip(), total))
