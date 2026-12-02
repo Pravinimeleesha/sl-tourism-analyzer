@@ -115,6 +115,7 @@ python -m src.debug_lines data/raw/2024_11.pdf     # which lines could not be re
 - **United Arab Emirates** appears in the PDFs as `Emirates`, `United Arab` or a broken name, and is standardised to `United Arab Emirates`.
 - Some region names change between reports (e.g. `Northern Europe` / `Norther Europe`, `Mediterranean` / `Southern/ Mediterranean`). This is why the cleaner uses a list of countries rather than a list of regions.
 - A few reports still show a small difference between the country sum and the report total; these are being fixed one by one with the debug tools above.
+- **December 2024:** the Northern Europe `Others` row (1,134) is garbled in the PDF, so the total check shows a warning for this month. Country figures are not affected because `Others` rows are removed from the dataset.
 
 ---
 
