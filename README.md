@@ -2,7 +2,7 @@
 
 A Python data project that turns the Sri Lanka Tourism Development Authority's (SLTDA) monthly PDF reports into a clean dataset and analyses international tourist arrivals by country and month (January 2024 – December 2025).
 
-> Built as the mini project for an Introduction to Programming (Python) course, BSc Computer Science, University of Colombo School of Computing (UCSC).
+> Built as the mini project for Certificate Course in Basic Python Programming, University of Colombo.
 
 ---
 
@@ -99,7 +99,7 @@ python -m src.debug_lines data/raw/2024_11.pdf     # which lines could not be re
 ## 🧹 How the extraction works
 
 1. **Find the table.** Each report is scanned page by page for the page that contains *"country of residence"*, *"By Air"* and *"Canada"*. The page number differs between reports, so it is never hard-coded.
-2. **Read each line with a regular expression.** A line like `Canada 4,025 101 4,126 3,681 12.09` becomes the name `Canada` and the numbers after it.
+2. **Read each line with a regular expression.** A line like `Canada 4,025 101 4,126 3,681 12.09` becomes the name `Canada` and the number s after it.
 3. **Repair split numbers with a rule.** For every row, *By Air + By Sea = Total*. The parser tries different ways of joining the number pieces until that rule holds, which turns `9,763 8 0 3 10,566` back into `9,763 + 803 = 10,566`.
 4. **Recover names on neighbouring lines.** When a row has numbers but no name (e.g. `Germany` printed on the next line), the name is taken from the line before or after.
 5. **Keep only real countries.** Region subtotals (`EUROPE`, `South Asia` …) and `Others` rows are removed using a list of known countries. Names are compared without spaces or capitals, so `Mex ico` still matches `Mexico`.
