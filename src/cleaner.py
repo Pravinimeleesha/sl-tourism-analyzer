@@ -24,6 +24,7 @@ NAME_FIXES = {
     "unitedarab": "United Arab Emirates",
     "rab": "United Arab Emirates",
     "china(addtaiwan)": "Chaina",
+    "europegreece": "Greece", 
 }
 
 def normalize(name):

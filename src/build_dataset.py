@@ -34,6 +34,19 @@ def build_dataset():
             
     return all_raows
 
+
+def apply_manual_fixes(rows,path):
+    """Apply manual fixes to the data."""
+    if not os.path.exists(path):
+        return rows
+    with open(path, newline="" , encoding="utf-8") as f: 
+        for fix in csv.reader(f):
+            key = (int(fix["year"]), int(fix["month"]) , fix["country"])
+            rows = [r for r in rows if (r[0], r[1], r[2]) != key]
+            rows.append([key[0], key[1], key[2], int(fix["arrivals"])])
+            print(f"Manual fix: {key[0]}-{key[1]:02d} {key[2]} = {fix['arrivals']}")
+    return rows
+        
 def save_csv(rows, path):
     """Write rows to a CSV file with a header line"""
     with open(path, "w", newline="",encoding="utf-8") as f:
@@ -43,5 +56,6 @@ def save_csv(rows, path):
         
 if __name__ == "__main__":
     data = build_dataset()
+    data = apply_manual_fixes(data, "data/manual_fixes.csv")
     save_csv(data, OUTPUT_FILE)
     print(f"\nSaved {len(data)} rows to {OUTPUT_FILE}")
