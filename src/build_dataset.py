@@ -5,6 +5,8 @@ import os
 from src.extract import extract_country_rows
 from src.cleaner import get_countries
 
+MANUAL_FIXES_FILE = "data/manual_fixes.csv"
+
 RAW_FOLDER = "data/raw"
 OUTPUT_FILE = "data/processed/arrivals.csv"
 
@@ -40,7 +42,7 @@ def apply_manual_fixes(rows,path):
     if not os.path.exists(path):
         return rows
     with open(path, newline="" , encoding="utf-8") as f: 
-        for fix in csv.reader(f):
+        for fix in csv.DictReader(f):
             key = (int(fix["year"]), int(fix["month"]) , fix["country"])
             rows = [r for r in rows if (r[0], r[1], r[2]) != key]
             rows.append([key[0], key[1], key[2], int(fix["arrivals"])])
@@ -56,6 +58,6 @@ def save_csv(rows, path):
         
 if __name__ == "__main__":
     data = build_dataset()
-    data = apply_manual_fixes(data, "data/manual_fixes.csv")
+    data = apply_manual_fixes(data, MANUAL_FIXES_FILE)
     save_csv(data, OUTPUT_FILE)
     print(f"\nSaved {len(data)} rows to {OUTPUT_FILE}")
