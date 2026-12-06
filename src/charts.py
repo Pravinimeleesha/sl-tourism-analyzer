@@ -50,9 +50,36 @@ def plot_top_countries(dataset, n=10, year=None):
     plt.close()
     print(f"Saved {path}")
 
+def plot_country_trend(dataset, country):
+    
+    trend = dataset.country_trend(country)
+    if trend.empty:
+        return
+    
+    labels = [f"{y}-{m:02d}" for y, m in zip(trend["year"], trend["month"])]
+    
+    plt.figure(figsize=(12, 5))
+    plt.plot(labels,trend["arrivals"], marker="o")
+    plt.xticks(rotation=45)
+    plt.gca().yaxis.set_major_formatter(StrMethodFormatter("{x:,.0f}"))
+    plt.title(f"Monthly Tourist Arrivals from {country} (2024-2025)")
+    plt.xlabel("Month")
+    plt.ylabel("Arrivals")
+    plt.grid(alpha=0.3)
+    plt.tight_layout()
+    
+    filename = f"trend_{country.replace(' ','_')}.png"
+    path = os.path.join(OUTPUT_FOLDER, filename)
+    plt.savefig(path)
+    plt.close()
+    print(f"Saved {path}")
+    
 if __name__ == "__main__":
     os.makedirs(OUTPUT_FOLDER, exist_ok=True)
     data = TourismDataset(load_data())
     plot_monthly_trend(data)
     plot_top_countries(data, n=10, year=2025)
     plot_top_countries(data, n=10, year=2024)
+    plot_country_trend(data, "India")
+    plot_country_trend(data,"Russia")
+    plot_country_trend(data,"Wakanda")
