@@ -1,6 +1,7 @@
 import os
 
 import matplotlib.pyplot as plt
+from matplotlib.ticker import StrMethodFormatter
 
 from src.analysis import TourismDataset
 from src.loader import load_data
@@ -22,11 +23,36 @@ def plot_monthly_trend(dataset, years=(2024,2025)):
     plt.grid(alpha=0.3)
     plt.tight_layout()
     
-    path = os.path.join(OUTPUT_FOLDER, "monthly_trend.png")
+    path = os.path.join(OUTPUT_FOLDER, f"monthly_trend_{years[0]}_{years[1]}.png")
     plt.savefig(path)   
     print(f"Saved {path}")
     
+def plot_top_countries(dataset, n=10, year=None):
+    """Horizontal bar chart of the top n source countries."""
+    top_countries = dataset.top_countries(n=n, year=year)
+
+    if year is not None:
+        label = str(year)
+    else:
+        label = "2024-2025"
+
+    plt.figure(figsize=(10, 5))
+    plt.barh(top_countries.index, top_countries.values)
+    plt.gca().invert_yaxis()
+    plt.gca().xaxis.set_major_formatter(StrMethodFormatter("{x:,.0f}"))
+    plt.title(f"Top {n} Countries by Tourist Arrivals to Sri Lanka ({label})")
+    plt.xlabel("Arrivals")
+    plt.ylabel("Countries")
+    plt.tight_layout()
+
+    path = os.path.join(OUTPUT_FOLDER, f"top_countries_{label}.png")
+    plt.savefig(path)
+    plt.close()
+    print(f"Saved {path}")
+
 if __name__ == "__main__":
     os.makedirs(OUTPUT_FOLDER, exist_ok=True)
     data = TourismDataset(load_data())
     plot_monthly_trend(data)
+    plot_top_countries(data, n=10, year=2025)
+    plot_top_countries(data, n=10, year=2024)
