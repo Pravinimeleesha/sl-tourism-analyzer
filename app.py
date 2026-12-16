@@ -51,7 +51,6 @@ def option_top_countries(data):
             print("Not a number, showing 10.")
             n = 10
 
-    # TODO 1: year eka ahanna (Enter = awurudu dekema)
     year_text = input("Year (2024, 2025, or Enter for both): ").strip()
     if year_text == "":
         year = None
@@ -65,14 +64,33 @@ def option_top_countries(data):
             year = None
             label = "2024-2025"
 
-    # TODO 2: top countries print karanna, rank ekka
     top = data.top_countries(n=n, year=year)
     print(f"\nTop {n} source countries ({label})")
     for rank, (country, total) in enumerate(top.items(), start=1):
         print(f"{rank:2d}. {country:<20} {total:>10,}")
         
 
-
+def option_search_country(data):
+    country = input("Enter a country name: ").strip().title()
+    trend = data.country_trend(country)
+    if trend.empty:
+        return
+    
+    print(f"\nMonthly arrivals from {country}")
+    for year, month , arrivals in trend.itertuples(index=False):
+        print(f"{MONTH_NAMES[month - 1]} {year}: {arrivals:>8,}")
+    print(f"Total: {trend['arrivals'].sum():,}")
+    
+    plot_country_trend(data, country)
+         
+def option_charts(data):
+    plot_monthly_trend(data)
+    plot_top_countries(data)
+    plot_country_trend(data, year=2025)
+    plot_country_trend(data, "India")
+    plot_country_trend(data,"Russia")
+    print(f"All charts saved in the '{OUTPUT_FOLDER}' folder.")
+    
 def main():
     df = load_data()
     if df is None:
