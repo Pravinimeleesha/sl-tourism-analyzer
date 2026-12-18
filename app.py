@@ -4,6 +4,7 @@ from src.analysis import TourismDataset
 from src.charts import (OUTPUT_FOLDER, plot_country_trend, plot_monthly_trend, plot_top_countries)
 from src.charts import MONTH_NAMES
 from src.loader import load_data
+from src.report import save_report
 
 def show_menu():
     print("\n==== Sri Lanka Tourism Analyzer ====")
@@ -12,6 +13,7 @@ def show_menu():
     print("3. Top countries")
     print("4. Search a country")
     print("5. Create all charts")
+    print("6. Export summary report")
     print("0. Exit")
     
 def ask_year():
@@ -112,6 +114,8 @@ def main():
             option_search_country(data)
         elif choice == "5":
             option_charts(data)
+        elif choice == "6":
+            save_report(data)
         elif choice == "0":
             print("Exiting...")
             break

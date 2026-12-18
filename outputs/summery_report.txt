@@ -1,0 +1,31 @@
+==================================================
+ SRI LANKA TOURISM ARRIVALS - SUMMARY REPORT
+Data: SLTDA monthly reports, Jan 2024 - Dec 2025
+==================================================
+
+YEARLY TOTALS
+2024:2,007,363
+2025:2,312,137
+ Growth: +15.2%
+
+BUSIEST MONTH(2024): Dec(241,998)
+QUIETEST MONTH(2024): May(110,679)
+
+TOP 5 COUNTRIES ({year})
+1. India             :  416,974
+2. Russia            :  201,920
+3. United Kingdom    :  178,339
+4. Germany           :  136,084
+5. China             :  115,498
+
+BUSIEST MONTH(2025): Dec(252,198)
+QUIETEST MONTH(2025): May(130,889)
+
+TOP 5 COUNTRIES ({year})
+1. India             :  531,511
+2. United Kingdom    :  212,277
+3. Russia            :  186,580
+4. Germany           :  147,966
+5. China             :  132,035
+
+Note: totals exclude "others" rows(about 2% of arrivals).
